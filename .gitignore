@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+mlops-env/
+
+# Airflow logs
+airflow/logs/
+
+# AWS credentials
+access_key_aws.txt
+
+# AWS CLI installer
+awscliv2.zip
+aws/
+
+mlflow.db
+
+data/
+loss_curve.png
+mlruns/
+
+test.py
+
+text.txt
+
+.env

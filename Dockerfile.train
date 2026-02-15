@@ -1,0 +1,22 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# 1. Install Torch CPU (Optimized)
+RUN pip install --no-cache-dir torch==2.1.1 --index-url https://download.pytorch.org/whl/cpu
+
+# 2. Install dependencies with PINNED versions
+RUN pip install --no-cache-dir \
+    transformers==4.37.2 \
+    accelerate==0.27.0 \
+    pandas \
+    boto3 \
+    mlflow==2.10.0 \
+    scikit-learn \
+    matplotlib
+
+# Copy all ML scripts (training, batch inference, promotion)
+COPY ml/ /app/
+
+# Use CMD so it can be overridden by Airflow
+CMD ["python", "/app/train_gpt2_model.py"]

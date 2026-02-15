@@ -1,0 +1,26 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# 1. Install Torch CPU (Optimized) - EXPLICITLY FIRST
+# This uses the PyTorch index URL only for torch
+RUN pip install --no-cache-dir torch==2.1.1 --index-url https://download.pytorch.org/whl/cpu
+
+# 2. Install standard dependencies - EXPLICITLY SECOND
+# This uses the default PyPI index (where fastapi lives)
+RUN pip install --no-cache-dir \
+    fastapi \
+    uvicorn \
+    pydantic \
+    mlflow==2.10.0 \
+    transformers==4.37.2 \
+    accelerate==0.27.0 \
+    boto3 \
+    prometheus-client
+
+# 3. Copy the application code
+# Ensure this matches your folder structure: inference/app -> /app/app
+COPY inference/app /app/app
+
+# 4. Run the API
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -1,0 +1,40 @@
+# PyTorch (Standard install - will be large ~2GB. See note below for CPU-only optimization)
+torch
+torchvision
+torchaudio
+
+# Transformers & NLP
+transformers
+datasets
+sentencepiece
+accelerate>=0.26.0
+
+# Web API for model inference
+fastapi
+uvicorn
+
+# ML Experiment Tracking
+mlflow==3.7.0
+
+# Data processing
+pandas
+numpy
+scikit-learn
+
+# Visualization
+matplotlib
+seaborn
+
+# Containerization & configs
+docker
+pyyaml
+
+# Monitoring
+prometheus_client
+requests
+
+# Environment variables
+python-dotenv
+
+# Removed 'apache-airflow' (It is already in the Docker image)
+# Removed 'touch' (Likely a typo of the Unix command)

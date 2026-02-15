@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ad-inference-deployment
+  labels:
+    app: ad-inference
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ad-inference
+  template:
+    metadata:
+      labels:
+        app: ad-inference
+    spec:
+      containers:
+      - name: ad-inference
+        # Use the tag we know works
+        image: mhrizvi28/ad-inference:v2
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8000
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "512Mi"
+          limits:
+            cpu: "500m"
+            memory: "1Gi"
+        env:
+        # 1. FIX: Point to the K8s Service
+        - name: MLFLOW_TRACKING_URI
+          value: "http://mlflow-service:5000"
+        
+        # 2. FIX: Add AWS Keys (Required for S3 Download)
+        - name: AWS_ACCESS_KEY_ID
+          value: "${AWS_ACCESS_KEY_ID}"
+        - name: AWS_SECRET_ACCESS_KEY
+          value: "${AWS_SECRET_ACCESS_KEY}"
+        - name: AWS_DEFAULT_REGION
+          value: "us-east-1"
